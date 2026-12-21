@@ -1,5 +1,5 @@
 \NeedsTeXFormat{pLaTeX2e}
-\ProvidesPackage{addJFont}[2019/05/03 v0.2 doraTeX]
+\ProvidesPackage{addJFont}[2026/12/21 v0.3 doraTeX]
 \RequirePackage{keyval}
 
 \newif\ifaddJFont@uplatex \addJFont@uplatexfalse
@@ -59,6 +59,11 @@
   \DeclareFontShape{JT\addJFontEnc}{#1}{#2}{sc}{<->ssub*#1/#2/n}{}%
 }
 
-\AtBeginDocument{\AtBeginDvi{\addJFont@special}}
+%%% LaTeX 2020-10-01 以降では \AtBeginDvi の中身が \begin{document} の後
+%%% （最初のページの shipout 時）に実行されるため，\@onlypreamble 指定の
+%%% \addJFont@special をそのまま渡すとエラーになる。プリアンブル中に展開して渡す。
+\AtBeginDocument{%
+  \expandafter\AtBeginDvi\expandafter{\addJFont@special}%
+}
 
 \endinput
